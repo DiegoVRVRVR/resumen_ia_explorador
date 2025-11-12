@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Aprendizaje No Supervisado{% endblock %}
+
+{% block content %}
+<h1>Aprendizaje No Supervisado</h1>
+<p>El aprendizaje no supervisado implica entrenar modelos en datos sin salidas etiquetadas. El algoritmo descubre patrones y estructuras en los datos por sí solo.</p>
+
+<h2>Conceptos Clave</h2>
+<ul>
+    <li><strong>Agrupamiento:</strong> Agrupar puntos de datos similares juntos.</li>
+    <li><strong>Reducción de Dimensionalidad:</strong> Reducir el número de características mientras se preserva información importante.</li>
+    <li><strong>Detección de Anomalías:</strong> Identificar valores atípicos en los datos.</li>
+</ul>
+
+<h2>Ejemplo en Python con scikit-learn</h2>
+<p>Aquí hay un ejemplo simple usando agrupamiento K-means para clasificar datos en grupos:</p>
+<pre><code># Importar bibliotecas necesarias
+from sklearn.cluster import KMeans
+import numpy as np
+
+# Crear datos de muestra (puntos en un plano 2D)
+X = np.array([[1, 2], [1, 4], [1, 0], [10, 2], [10, 4], [10, 0]])
+
+# Crear el modelo K-means con 2 clusters
+kmeans = KMeans(n_clusters=2, random_state=0)
+
+# Ajustar el modelo a los datos (encontrar los centros de los clusters)
+kmeans.fit(X)
+
+# Predecir a qué cluster pertenecen nuevos puntos
+etiquetas = kmeans.predict([[0, 0], [12, 3]])
+print("Etiquetas de clusters para nuevos puntos:", etiquetas)  # Salida: [0 1]</code></pre>
+<p>Para probar en Google Colab: Abre <a href="https://colab.research.google.com" target="_blank">Google Colab</a>, crea un nuevo notebook, copia el código anterior en una celda y ejecuta. ¡Prueba agregando más puntos de datos o cambiando el número de clusters!</p>
+{% endblock %}

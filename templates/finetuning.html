@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Afinamiento de Modelos{% endblock %}
+
+{% block content %}
+<h1>Afinamiento de Modelos</h1>
+<p>El afinamiento implica tomar un modelo pre-entrenado y adaptarlo a una tarea específica entrenándolo más en nuevos datos. Esto aprovecha el aprendizaje por transferencia para ahorrar tiempo y recursos.</p>
+
+<h2>Conceptos Clave</h2>
+<ul>
+    <li><strong>Modelos Pre-entrenados:</strong> Modelos entrenados en grandes conjuntos de datos para tareas generales.</li>
+    <li><strong>Aprendizaje por Transferencia:</strong> Usar conocimiento de una tarea para mejorar el rendimiento en otra.</li>
+    <li><strong>Afinamiento:</strong> Ajustar los parámetros del modelo en el nuevo conjunto de datos.</li>
+</ul>
+
+<h2>Ejemplo en Python con TensorFlow/Keras</h2>
+<p>Aquí hay un ejemplo de afinamiento de un modelo pre-entrenado para clasificación de imágenes:</p>
+<pre><code># Importar bibliotecas necesarias
+import tensorflow as tf
+from tensorflow.keras.applications import MobileNetV2
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D
+from tensorflow.keras.models import Model
+
+# Cargar un modelo pre-entrenado (MobileNetV2) sin la capa de salida
+base_model = MobileNetV2(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
+
+# Agregar capas personalizadas para nuestra tarea específica
+x = base_model.output
+x = GlobalAveragePooling2D()(x)  # Reducir dimensionalidad
+x = Dense(1024, activation='relu')(x)  # Capa densa con activación ReLU
+predictions = Dense(10, activation='softmax')(x)  # Capa de salida para 10 clases
+
+# Crear el modelo completo
+model = Model(inputs=base_model.input, outputs=predictions)
+
+# Congelar las capas del modelo base para no entrenarlas inicialmente
+for layer in base_model.layers:
+    layer.trainable = False
+
+# Compilar el modelo con optimizador y función de pérdida
+model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])
+
+# Ahora puedes entrenar el modelo en tus datos específicos
+# model.fit(X_train, y_train, epochs=10)</code></pre>
+<p>Para probar en Google Colab: Abre <a href="https://colab.research.google.com" target="_blank">Google Colab</a>, instala TensorFlow si es necesario (!pip install tensorflow), copia el código en una celda y ejecuta. ¡Este ejemplo requiere datos de imágenes para entrenar completamente!</p>
+{% endblock %}

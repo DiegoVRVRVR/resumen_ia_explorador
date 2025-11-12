@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Aprendizaje Supervisado{% endblock %}
+
+{% block content %}
+<h1>Aprendizaje Supervisado</h1>
+<p>El aprendizaje supervisado es un tipo de aprendizaje automático donde el modelo aprende de datos etiquetados. El algoritmo se entrena en un conjunto de datos que incluye tanto características de entrada como etiquetas de salida correctas.</p>
+
+<h2>Conceptos Clave</h2>
+<ul>
+    <li><strong>Características:</strong> Variables de entrada utilizadas para hacer predicciones.</li>
+    <li><strong>Etiquetas:</strong> Las salidas correctas para las entradas dadas.</li>
+    <li><strong>Entrenamiento:</strong> El proceso de enseñar al modelo utilizando los datos etiquetados.</li>
+</ul>
+
+<h2>Ejemplo en Python con scikit-learn</h2>
+<p>Aquí hay un ejemplo simple usando regresión lineal para predecir valores basados en datos:</p>
+<pre><code># Importar bibliotecas necesarias
+from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Crear datos de ejemplo (X: entrada, y: salida esperada)
+X = np.array([[1], [2], [3], [4], [5]])  # Características (ej: horas de estudio)
+y = np.array([2, 4, 6, 8, 10])         # Etiquetas (ej: puntuaciones obtenidas)
+
+# Crear el modelo de regresión lineal
+modelo = LinearRegression()
+
+# Entrenar el modelo con los datos
+modelo.fit(X, y)
+
+# Hacer una predicción para un nuevo valor (ej: 6 horas de estudio)
+prediccion = modelo.predict([[6]])
+print("Predicción para 6 horas:", prediccion)  # Salida: [12.]</code></pre>
+<p>Para probar en Google Colab: Abre <a href="https://colab.research.google.com" target="_blank">Google Colab</a>, crea un nuevo notebook, copia el código anterior en una celda y ejecuta presionando Shift+Enter. ¡Experimenta cambiando los datos para ver cómo afecta las predicciones!</p>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Validación y Métricas{% endblock %}
+
+{% block content %}
+<h1>Validación y Métricas</h1>
+<p>La validación asegura que tu modelo funcione bien en datos no vistos. Las métricas cuantifican el rendimiento del modelo.</p>
+
+<h2>Técnicas de Validación</h2>
+<ul>
+    <li><strong>División Entrenamiento/Validación/Prueba:</strong> Dividir los datos en conjuntos de entrenamiento, validación y prueba.</li>
+    <li><strong>Validación Cruzada:</strong> Entrenar y validar en múltiples divisiones de datos.</li>
+    <li><strong>Prevención de Sobreajuste:</strong> Monitorear el rendimiento de validación para evitar el sobreajuste.</li>
+</ul>
+
+<h2>Métricas Comunes</h2>
+<ul>
+    <li><strong>Precisión:</strong> Fracción de predicciones correctas.</li>
+    <li><strong>Precisión:</strong> Verdaderos positivos sobre positivos predichos.</li>
+    <li><strong>Recuperación:</strong> Verdaderos positivos sobre positivos reales.</li>
+    <li><strong>Puntuación F1:</strong> Media armónica de precisión y recuperación.</li>
+</ul>
+
+<h2>Ejemplo en Python con scikit-learn</h2>
+<p>Evaluando el rendimiento de un modelo de clasificación:</p>
+<pre><code># Importar bibliotecas necesarias
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.linear_model import LogisticRegression
+import numpy as np
+
+# Crear datos de ejemplo (X: características, y: etiquetas)
+X = np.random.rand(100, 2)  # 100 muestras con 2 características
+y = (X[:, 0] + X[:, 1] > 1).astype(int)  # Etiquetas binarias
+
+# Dividir los datos en entrenamiento y prueba (80% entrenamiento, 20% prueba)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Crear y entrenar el modelo
+modelo = LogisticRegression()
+modelo.fit(X_train, y_train)
+
+# Hacer predicciones en el conjunto de prueba
+predicciones = modelo.predict(X_test)
+
+# Calcular y mostrar métricas
+precision = accuracy_score(y_test, predicciones)
+print('Precisión del modelo:', precision)
+print('Reporte de clasificación:')
+print(classification_report(y_test, predicciones))</code></pre>
+<p>Para probar en Google Colab: Abre <a href="https://colab.research.google.com" target="_blank">Google Colab</a>, copia el código en una celda y ejecuta. ¡Observa cómo cambian las métricas con diferentes divisiones de datos!</p>
+{% endblock %}
